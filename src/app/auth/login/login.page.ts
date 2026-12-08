@@ -20,10 +20,13 @@ export class LoginPage implements OnInit {
   }
 
   login() {
-    this.authService.login(this.username, this.password);
-    this.username = null;
-    this.password = null;
-    this.goHome();
+    this.authService.login(this.username, this.password)
+      .then(() => {
+        this.username = null;
+        this.password = null;
+        this.goHome();
+      })
+      .catch(error => console.warn(error.message));
   }
 
   goHome() {

@@ -19,10 +19,11 @@ export class AuthGuard implements CanActivate {
           if (!isAuthenticated) {
             this.router.navigate(['login']);
           }
-          resolve(true);
+          resolve(!!isAuthenticated);
         })
-        .catch(error => {
-          return (false);
+        .catch(() => {
+          this.router.navigate(['login']);
+          resolve(false);
         });
     });
   }
