@@ -1,45 +1,58 @@
-# Ionic
+# Ionic 4 Tabs
 
-Ionic is the open-source mobile app development framework that makes it easy to build top quality native and progressive web apps with web technologies.
+A mobile app starter built with Ionic 4 and Angular: tab navigation, a side menu, a content feed and guarded routes.
 
-Ionic is based on Web Components and comes with many significant performance, usability, and feature improvements over the past versions.
+![Ionic](https://img.shields.io/badge/Ionic-4-3880FF) ![Angular](https://img.shields.io/badge/Angular-8.1-DD0031) ![Cordova](https://img.shields.io/badge/Cordova-Android%20%7C%20iOS-35434F)
 
-# This Application
+## Features
 
-This Application shows how to create a mobile application using Ionic 4, Angular 7 and TypeScript with all the basic functionalities a mobile application should have, like authentication, content feed and headers with sub-headers.
+- Three tabs with lazy-loaded pages
+- Article feed with headers and sub-headers
+- Login and register pages
+- `AuthGuard` protecting tabs 2 and 3 and the settings page
+- Session kept in Ionic Storage
 
-# Content Of This project
+## Getting started
 
-- Tabs
-- Menu
-- Headers
-- Add Authentication Service
-- Guard
-- LocalStorage
-- Listing Items
+```bash
+git clone https://github.com/m7amdelbana/ionic-4-tabs.git
+cd ionic-4-tabs
+npm ci --legacy-peer-deps
+npm start
+```
 
+Open <http://localhost:4200>. On Node.js 17 or later, run `export NODE_OPTIONS=--openssl-legacy-provider` first.
 
-# Author
+To run on a device, install the Ionic and Cordova CLIs, then:
 
-Mohamed Elbana [LinkedIn Profile](https://www.linkedin.com/in/mohamed-elbana-a5a214ab)
+```bash
+ionic cordova run android   # or: ios
+```
 
-Created by Mohamed Elbana.
-Copyright © 2019 Mohamed Elbana.
+## How authentication works
 
+`AuthenticationService` stores a session token and publishes the sign-in state. `AuthGuard` checks it before a protected page opens, and sends signed-out users to the login page.
 
-# Create Your Own Project
+**This is a demo.** There is no backend, so any non-empty username and password are accepted, and the stored token is random. In a real app, send the credentials to your server over HTTPS and store the token it returns.
 
-$ ionic start ionic-4-example tabs --cordova
-? Install the free Ionic Appflow SDK and connect your app? No
-$ cd ./ionic-4-example
-$ ionic serve
+## Project structure
 
-This project was generated with Visual Studio Code.
+```text
+src/app/auth/       Login and register pages
+src/app/services/   AuthenticationService and AuthGuard
+src/app/tabs/       Tab bar and child routes
+src/app/tab1..3/    Tab pages (tab 1 is the article feed)
+src/app/settings/   Protected settings page
+```
 
-## Further Help
+## Security note
 
-To get more help on the project, you can contact with me by email address `m7amdelbana@gmail.com`
+Ionic 4 and Angular 8 are no longer supported and have known vulnerabilities in their dependencies. Use this project to learn from, and start new apps on current versions.
 
-## Note
+> Written in 2019 as a learning sample. Some APIs and dependencies have newer versions today.
 
-This project created on 2019 with Ionic 4 and Angular 7, some libraries or code might be depreciated or become need to improve and write in another way.
+## Author
+
+**Mohamed Elbana** · [GitHub](https://github.com/m7amdelbana) · [LinkedIn](https://www.linkedin.com/in/mohamed-elbana-a5a214ab)
+
+Questions and suggestions are welcome: please open an issue.
